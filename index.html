@@ -13,7 +13,7 @@
         </header>
         <main>
             <form>
-                <label for="txtNome">Nome completo:</label>
+                <label for="Nome">Nome completo:</label>
                 <br>
                 <input
                     type="text"
@@ -26,25 +26,63 @@
                 <br>
                 <input type="number" id="idade" placeholder="Informe a sua idade">
                 <br>
-                <label for="textTurma">Turma:</label>
+                <label for="Turma">Turma:</label>
                 <br>
                 <input type="text" id="turma" placeholder="Informe a sua Turma">
                 <br>
-                <label for="textNota1">Nota 1:</label>
+                <label for="Nota1">Nota 1:</label>
                 <br>
                 <input type="number" id="nota1" placeholder="Informe sua nota 1">
                 <br>
-                <label for="textNota2">Nota 2:</label>
+                <label for="Nota2">Nota 2:</label>
                 <br>
                 <input type="number" id="nota2" placeholder="Informe sua nota 2">
                 <br>
             </form>
-            <button>Cadastrar</button>
-            <button>Excluir</button>
+            <button id="cadastrar">Cadastrar</button>
+            <button id="Excluir">Excluir</button>
         </main>
-
-        <script defer src="script.js">
-            
-        </script>
+        
+        <h2 class="titulo-tabela">Alunos cadastrados</h2>
+        <div class="tabela-container">
+            <table id="tabelaAlunos">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Idade</th>
+                        <th>Turma</th>
+                        <th>Nota 1</th>
+                        <th>Nota 2</th>
+                        <th>Média</th>
+                        <th>Situação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- linha de exemplo-->
+                    
+                        <tr>
+                        <td>Maria Silva</td>
+                        <td>17</td>
+                        <td>3A</td>
+                        <td>1.0</td>
+                        <td>5.0</td>
+                        <td>5.1
+                            
+                        </td>
+                        <td class="reprovado">Reprovado</td>
+                    </tr>
+                        <tr>
+                        <td>Maria Silva</td>
+                        <td>17</td>
+                        <td>3A</td>
+                        <td>8.0</td>
+                        <td>7.0</td>
+                        <td>7.5</td>
+                        <td class="aprovado">Aprovado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <script defer src="script.js"></script>
     </body>
 </html>
