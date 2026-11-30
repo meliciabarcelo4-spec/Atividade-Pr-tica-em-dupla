@@ -6,19 +6,24 @@ const idade = document.querySelector("#idade");
 const turma = document.querySelector("#turma");
 const n1 = document.querySelector("#nota1");
 const n2 = document.querySelector("#nota2");
-const ex = document.querySelector("#excluir");
+const btnLimpar = document.querySelector("#limpar");
 const mensagem = document.querySelector("#mensagem");
-const listaEstudantes = document.querySelector("tbody");
+const listAlunos = document.querySelector("tbody");
 
-const totalAlunos = document.querySelector("#totalAlunos");
-const totalAprovados = document.querySelector("#totalAprovados");
-const totalReprovados = document.querySelector("#totalReprovados");
+const ttlAlunos = document.querySelector("#totalAlunos");
+const ttlApro = document.querySelector("#totalAprovados");
+const ttlRepro = document.querySelector("#totalReprovados");
 
 function mostrarMensagem(texto) {
   mensagem.textContent = texto;
 }
 
-function criarCelula(valor, classe) {
+function mostrarErro(texto, campo) {
+  mostrarMensagem(texto);
+  campo.focus();
+}
+
+function criarCel(valor, classe) {
   const celula = document.createElement("td");
 
   celula.textContent = valor;
@@ -30,138 +35,127 @@ function criarCelula(valor, classe) {
   return celula;
 }
 
-function atualizarResumo() {
-  let aprovados = 0;
-  let reprovados = 0;
+function notaValida(campo) {
+  const valor = Number(campo.value);
 
-  estudantes.forEach(function (estudante) {
-    if (estudante.situacao === "Aprovado") {
-      aprovados++;
-    } else {
-      reprovados++;
-    }
+  return campo.value !== "" && valor >= 0 && valor <= 10;
+}
+
+function atualizarResumo() {
+  const aprovados = estudantes.filter(function (estudante) {
+    return estudante.situacao === "Aprovado";
+  }).length;
+
+  ttlAlunos.textContent = estudantes.length;
+  ttlApro.textContent = aprovados;
+  ttlRepro.textContent = estudantes.length - aprovados;
+}
+
+function removerEstudante(indice) {
+  estudantes.splice(indice, 1);
+
+  mostrarEstudantes();
+  mostrarMensagem("Estudante removido.");
+}
+
+function criarBotaoRemover(indice) {
+  const botao = document.createElement("button");
+
+  botao.type = "button";
+  botao.textContent = "Remover";
+  botao.classList.add("botao-remover");
+  botao.addEventListener("click", function () {
+    removerEstudante(indice);
   });
 
-  totalAlunos.textContent = estudantes.length;
-  totalAprovados.textContent = aprovados;
-  totalReprovados.textContent = reprovados;
+  const celula = document.createElement("td");
+  celula.appendChild(botao);
+
+  return celula;
 }
 
 function mostrarEstudantes() {
-  listaEstudantes.innerHTML = "";
-
-  atualizarResumo();
+  listAlunos.innerHTML = "";
 
   estudantes.forEach(function (estudante, indice) {
     const linha = document.createElement("tr");
 
-    linha.appendChild(criarCelula(estudante.nome));
-    linha.appendChild(criarCelula(estudante.idade));
-    linha.appendChild(criarCelula(estudante.turma));
-    linha.appendChild(criarCelula(estudante.n1));
-    linha.appendChild(criarCelula(estudante.n2));
-    linha.appendChild(criarCelula(estudante.media));
+    linha.appendChild(criarCel(estudante.nome));
+    linha.appendChild(criarCel(estudante.idade));
+    linha.appendChild(criarCel(estudante.turma));
+    linha.appendChild(criarCel(estudante.n1));
+    linha.appendChild(criarCel(estudante.n2));
+    linha.appendChild(criarCel(estudante.media));
+    linha.appendChild(
+      criarCel(estudante.situacao, estudante.situacao.toLowerCase()),
+    );
+    linha.appendChild(criarBotaoRemover(indice));
 
-    let classeSituacao;
-
-    if (estudante.situacao === "Aprovado") {
-      classeSituacao = "aprovado";
-    } else {
-      classeSituacao = "reprovado";
-    }
-
-    linha.appendChild(criarCelula(estudante.situacao, classeSituacao));
-
-    const celulaAcao = document.createElement("td");
-    const botaoRemover = document.createElement("button");
-
-    botaoRemover.type = "button";
-    botaoRemover.textContent = "Remover";
-    botaoRemover.classList.add("botao-remover");
-
-    botaoRemover.addEventListener("click", function () {
-      estudantes.splice(indice, 1);
-
-      mostrarEstudantes();
-      mostrarMensagem("Estudante removido.");
-    });
-
-    celulaAcao.appendChild(botaoRemover);
-    linha.appendChild(celulaAcao);
-
-    listaEstudantes.appendChild(linha);
+    listAlunos.appendChild(linha);
   });
+
+  atualizarResumo();
 }
+
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const nVal = nome.value.trim();
-  const iVal = Number(idade.value);
-  const tVal = turma.value.trim();
-  const n1Val = Number(n1.value);
-  const n2Val = Number(n2.value);
+  const nomeValor = nome.value.trim();
+  const idadeValor = Number(idade.value);
+  const turmaValor = turma.value.trim();
+  const n1Valor = Number(n1.value);
+  const n2Valor = Number(n2.value);
 
-  if (nVal === "") {
-    mensagem.textContent = "Informe o nome completo.";
-
-    nome.focus();
-
-    return;
+  if (nomeValor === "") {
+    return mostrarErro("Informe o nome completo.", nome);
   }
 
-  if (idade.value === "" || iVal <= 0) {
-    mensagem.textContent = "A idade deve ser maior que zero.";
-
-    idade.focus();
-
-    return;
+  if (idade.value === "" || idadeValor <= 0) {
+    return mostrarErro("A idade deve ser maior que zero.", idade);
   }
 
-  if (tVal === "") {
-    mensagem.textContent = "Informe a turma.";
-
-    turma.focus();
-
-    return;
+  if (turmaValor === "") {
+    return mostrarErro("Informe a turma.", turma);
   }
 
-  if (n1.value === "" || n1Val < 0 || n1Val > 10) {
-    mensagem.textContent = "A nota 1 deve estar entre 0 e 10.";
-
-    n1.focus();
-
-    return;
+  if (!notaValida(n1)) {
+    return mostrarErro("A nota 1 deve estar entre 0 e 10.", n1);
   }
 
-  if (n2.value === "" || n2Val < 0 || n2Val > 10) {
-    mensagem.textContent = "A nota 2 deve estar entre 0 e 10.";
-
-    n2.focus();
-
-    return;
+  if (!notaValida(n2)) {
+    return mostrarErro("A nota 2 deve estar entre 0 e 10.", n2);
   }
 
-  const media = (n1Val + n2Val) / 2;
+  const jaCadastrado = estudantes.some(function (estudante) {
+    return (
+      estudante.nome.toLowerCase() === nomeValor.toLowerCase() &&
+      estudante.turma.toLowerCase() === turmaValor.toLowerCase()
+    );
+  });
+
+  if (jaCadastrado) {
+    return mostrarErro("Este estudante já está cadastrado nesta turma.", nome);
+  }
+
+  const media = (n1Valor + n2Valor) / 2;
 
   let situacao;
 
   if (media >= 7) {
-    situacao = "Aprovado";
+    situacao.textContent = "Aprovado"
   } else {
-    situacao = "Reprovado";
+    situacao.textContent = "Reprovado"
   }
 
-  const estudante = {
-    nome: nVal,
-    idade: iVal,
-    turma: tVal,
-    n1: n1Val,
-    n2: n2Val,
+  estudantes.push({
+    nome: nomeValor,
+    idade: idadeValor,
+    turma: turmaValor,
+    n1: n1Valor,
+    n2: n2Valor,
     media: media,
     situacao: situacao,
-  };
-
-  estudantes.push(estudante);
+  });
 
   mostrarEstudantes();
 
@@ -170,10 +164,11 @@ form.addEventListener("submit", function (event) {
   mostrarMensagem("Estudante cadastrado com sucesso.");
 });
 
-ex.addEventListener("click", function () {
+btnLimpar.addEventListener("click", function () {
   form.reset();
+
   mostrarMensagem("Formulário limpo.");
-  mensagem.textContent = "Formulário limpo.";
+  
   nome.focus();
 });
 
