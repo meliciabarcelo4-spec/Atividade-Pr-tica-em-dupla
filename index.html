@@ -3,47 +3,59 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Gestao de Alunos</title>
+        <title>Gestão de Alunos</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
         <header>
             <h1>Gestão de Alunos</h1>
-            <p>Bem-vindo! Informe os dados necessários</p>
+            <p>Bem-vindo! Informe os dados necessários.</p>
         </header>
         <main>
-            <form>
-                <label for="Nome">Nome completo:</label>
-                <br>
+            <form id="form">
+                <label for="nome">Nome completo:</label>
                 <input
                     type="text"
-                    id="Nome"
+                    id="nome"
                     name="nome_completo"
                     placeholder="Digite seu nome completo"
                 >
-                <br>
-                <label for="numIdade">Idade:</label>
-                <br>
-                <input type="number" id="idade" placeholder="Informe a sua idade">
-                <br>
-                <label for="Turma">Turma:</label>
-                <br>
-                <input type="text" id="turma" placeholder="Informe a sua Turma">
-                <br>
-                <label for="Nota1">Nota 1:</label>
-                <br>
-                <input type="number" id="nota1" placeholder="Informe sua nota 1">
-                <br>
-                <label for="Nota2">Nota 2:</label>
-                <br>
-                <input type="number" id="nota2" placeholder="Informe sua nota 2">
-                <br>
+                <label for="idade">Idade:</label>
+                <input
+                    type="number"
+                    id="idade"
+                    name="idade"
+                    placeholder="Informe sua idade"
+                >
+                <label for="turma">Turma:</label>
+                <input
+                    type="text"
+                    id="turma"
+                    name="turma"
+                    placeholder="Informe sua turma"
+                >
+                <label for="nota1">Nota 1:</label>
+                <input
+                    type="number"
+                    id="nota1"
+                    name="nota1"
+                    placeholder="Informe sua nota 1"
+                >
+                <label for="nota2">Nota 2:</label>
+                <input
+                    type="number"
+                    id="nota2"
+                    name="nota2"
+                    placeholder="Informe sua nota 2"
+                >
+                <button id="cadastro" type="submit">Cadastrar</button>
+                <button id="excluir" type="button">Limpar</button>
+                <p id="mensagem"></p>
             </form>
-            <button id="cadastrar">Cadastrar</button>
-            <button id="Excluir">Excluir</button>
         </main>
         
         <h2 class="titulo-tabela">Alunos cadastrados</h2>
+
         <div class="tabela-container">
             <table id="tabelaAlunos">
                 <thead>
@@ -55,34 +67,27 @@
                         <th>Nota 2</th>
                         <th>Média</th>
                         <th>Situação</th>
+                        <th>Ação</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <!-- linha de exemplo-->
-                    
-                        <tr>
-                        <td>Maria Silva</td>
-                        <td>17</td>
-                        <td>3A</td>
-                        <td>1.0</td>
-                        <td>5.0</td>
-                        <td>5.1
-                            
-                        </td>
-                        <td class="reprovado">Reprovado</td>
-                    </tr>
-                        <tr>
-                        <td>Maria Silva</td>
-                        <td>17</td>
-                        <td>3A</td>
-                        <td>8.0</td>
-                        <td>7.0</td>
-                        <td>7.5</td>
-                        <td class="aprovado">Aprovado</td>
-                    </tr>
-                </tbody>
+                <tbody></tbody>
             </table>
         </div>
+
+        <footer>
+            <div id="resumo">
+                <p>Total de alunos:
+                    <span id="totalAlunos">0</span>
+                </p>
+                <p>Aprovados:
+                    <span id="totalAprovados">0</span>
+                </p>
+                <p>Reprovados:
+                    <span id="totalReprovados">0</span>
+                </p>
+            </div>
+        </footer>
+        
         <script defer src="script.js"></script>
     </body>
 </html>
